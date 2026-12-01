@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Pages\StatDashboard;
+use App\Filament\Pages\CostAnalysisDashboard;
 use App\Filament\Pages\CdekShipments;
 use App\Filament\Pages\CdekShipmentHistory;
 use App\Filament\Pages\CdekPickupGroups;
@@ -75,6 +76,7 @@ class AdminPanelProvider extends PanelProvider
             ->navigation(function (NavigationBuilder $builder): NavigationBuilder {
                 return $builder->items([
                     ...Dashboard::getNavigationItems(),
+                    ...CostAnalysisDashboard::getNavigationItems(),
 
                     ...self::shielded(CollectionResource::class),
                     ...self::shielded(OwnBookResource::class),
