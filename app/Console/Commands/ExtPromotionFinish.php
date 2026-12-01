@@ -47,8 +47,7 @@ class ExtPromotionFinish extends Command
         }
         if ($updatedCnt > 0) {
             $subject = "📊 Закончили продвижение для авторов: {$updatedCnt}";
-            $url = route('login_as_secondary_admin', ['url_redirect' => ListExtPromotions::getUrl()]);
-            TelegramNotificationJob::dispatch(new TelegramDefaultNotification($subject, "", $url, 'extPromotion'));
+            TelegramNotificationJob::dispatch(new TelegramDefaultNotification($subject, "", null, 'extPromotion'));
         }
     }
 }
