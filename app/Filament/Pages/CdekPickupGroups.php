@@ -400,7 +400,7 @@ class CdekPickupGroups extends Page implements HasTable
         $orderPayload = [
             'type' => 1,
             'number' => 'Заборный заказ-' . $group->id,
-            'tariff_code' => (int) config('services.cdek.pickup_tariff_code', 138),
+            'tariff_code' => (int) config('services.cdek.pickup_tariff_code', 158),
             'comment' => $this->limitedBooksComment('Книги для забора: ', $bookLines),
             'sender' => [
                 'company' => $printingCompany->name,
@@ -420,6 +420,21 @@ class CdekPickupGroups extends Page implements HasTable
 
         try {
             $service = app(CdekOrderService::class);
+            $tariffList = $service->listTariffs([
+                'type' => 1,
+                'from_location' => ['code' => $cityCode],
+                'to_location' => ['code' => $cityCode],
+                'delivery_point' => $printingCompany->pickup_delivery_point,
+                'packages' => collect($packages)->map(fn (array $package): array => [
+                    'weight' => $package['weight'],
+                    'length' => $package['length'],
+                    'width' => $package['width'],
+                    'height' => $package['height'],
+                ])->all(),
+            ]);
+            $orderPayload['tariff_code'] = $this->resolvePickupTariffCode($tariffList);
+            $group->update(['request_payload' => $orderPayload]);
+
             $orderResponse = $service->create($orderPayload);
             $orderState = Arr::get($orderResponse, 'requests.0.state');
             $orderUuid = Arr::get($orderResponse, 'entity.uuid');
@@ -525,6 +540,30 @@ class CdekPickupGroups extends Page implements HasTable
         }
 
         return $comment;
+    }
+
+    private function resolvePickupTariffCode(array $tariffList): int
+    {
+        $tariffs = collect(Arr::get($tariffList, 'tariff_codes', []));
+        $configuredCode = (int) config('services.cdek.pickup_tariff_code', 158);
+        $isPickupTariff = fn (array $tariff): bool =>
+            str_contains(mb_strtolower((string) ($tariff['tariff_name'] ?? '')), 'забор груза')
+            && (int) ($tariff['delivery_mode'] ?? 0) === 2;
+
+        $selected = $tariffs->first(fn ($tariff) => is_array($tariff)
+            && (int) ($tariff['tariff_code'] ?? 0) === $configuredCode
+            && $isPickupTariff($tariff));
+        $selected ??= $tariffs->first(fn ($tariff) => is_array($tariff) && $isPickupTariff($tariff));
+
+        if (!$selected) {
+            $available = $tariffs
+                ->map(fn ($tariff) => ($tariff['tariff_code'] ?? '?') . ': ' . ($tariff['tariff_name'] ?? 'без названия'))
+                ->implode('; ');
+
+            throw new \RuntimeException('СДЭК не вернул доступный тариф «Забор груза дверь-склад». Доступные тарифы: ' . $available);
+        }
+
+        return (int) $selected['tariff_code'];
     }
 
     private function saveIntakeResponse(CdekPickupGroup $group, array $intakeResponse): void

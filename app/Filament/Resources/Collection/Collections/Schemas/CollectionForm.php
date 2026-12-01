@@ -61,6 +61,12 @@ class CollectionForm
                                 ->visibleOn('edit')
                                 ->columnSpan(1)
                                 ->numeric(),
+                            TextInput::make('cost_price')
+                                ->label('Себестоимость одной книги, ₽')
+                                ->visibleOn('edit')
+                                ->columnSpan(2)
+                                ->numeric()
+                                ->minValue(0),
                             Placeholder::make('prints')
                                 ->label('Экземпляров')
                                 ->content(function (?Collection $record) {

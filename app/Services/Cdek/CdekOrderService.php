@@ -60,6 +60,26 @@ class CdekOrderService
         return $result;
     }
 
+    public function listTariffs(array $payload): array
+    {
+        $response = Http::withToken($this->token())
+            ->acceptJson()
+            ->asJson()
+            ->timeout(40)
+            ->post(rtrim(config('services.cdek.base_uri'), '/') . '/v2/calculator/tarifflist', $payload);
+
+        if (!$response->successful()) {
+            throw new RuntimeException('Не удалось получить доступные тарифы СДЭК: ' . $response->body());
+        }
+
+        $result = $response->json() ?? [];
+        if (!empty($result['errors']) || empty($result['tariff_codes'])) {
+            throw new RuntimeException('СДЭК не вернул доступные тарифы: ' . json_encode($result, JSON_UNESCAPED_UNICODE));
+        }
+
+        return $result;
+    }
+
     public function createIntake(array $payload): array
     {
         $maxAttempts = 5;
