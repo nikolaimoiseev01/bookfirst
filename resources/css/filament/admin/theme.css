@@ -5,6 +5,20 @@
 @source '../../../../app/Filament/**/*';
 @source '../../../../resources/views/filament/**/*';
 
+.tippy-box:has(.cost-analysis-tooltip-card) {
+    background: transparent !important;
+    box-shadow: none !important;
+    max-width: none !important;
+}
+
+.tippy-box:has(.cost-analysis-tooltip-card) .tippy-content {
+    padding: 0 !important;
+}
+
+.tippy-box:has(.cost-analysis-tooltip-card) .tippy-arrow {
+    display: none !important;
+}
+
 .dark\:bg-dark_bg:is(.dark *) {
     background-color: #1c1c16
 }

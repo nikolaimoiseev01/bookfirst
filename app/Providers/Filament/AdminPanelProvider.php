@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Pages\StatDashboard;
+use App\Filament\Pages\CostAnalysisDashboard;
 use App\Filament\Pages\CdekShipments;
 use App\Filament\Pages\CdekShipmentHistory;
 use App\Filament\Pages\CdekPickupGroups;
@@ -104,6 +105,10 @@ class AdminPanelProvider extends PanelProvider
                         NavigationGroup::make('Настройки')
                             ->collapsed()
                             ->items([
+                                NavigationItem::make('Себестоимость изданий')
+                                    ->url('/admin/cost-analysis-dashboard')
+                                    ->icon('heroicon-o-chart-bar')
+                                    ->visible(fn() => auth()->user()->hasAnyRole('admin|super_admin')),
                                 NavigationItem::make('Нумерация страниц PDF')
                                     ->url('/admin/pdf-page-numbering')
                                     ->icon('heroicon-o-document-text')
