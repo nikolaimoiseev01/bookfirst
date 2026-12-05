@@ -23,6 +23,10 @@ Route::middleware(['shortener.key', 'throttle:10,1'])->post('/short-links', func
     ]);
 });
 
+Route::middleware(['shortener.key', 'throttle:10,1'])->get('/short-links', function () {
+    return response()->json(ShortLink::all());
+});
+
 Route::post('/webhooks/samotpravil', [SamotpravilWebhookController::class, 'handleWebhook']);
 
 Route::post('/test-email', [TestEmailController::class, 'send']);
