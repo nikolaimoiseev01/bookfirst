@@ -23,8 +23,18 @@ Route::middleware(['shortener.key', 'throttle:10,1'])->post('/short-links', func
     ]);
 });
 
-Route::middleware(['shortener.key', 'throttle:10,1'])->get('/short-links', function () {
-    return response()->json(ShortLink::all());
+Route::middleware(['shortener.key', 'throttle:10,1'])->get('/short-links', function (Request $request) {
+    $filters = $request->validate([
+        'from' => ['nullable', 'date_format:Y-m-d'],
+        'to' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:from'],
+    ]);
+
+    $links = ShortLink::query()
+        ->when($filters['from'] ?? null, fn ($query, $date) => $query->whereDate('created_at', '>=', $date))
+        ->when($filters['to'] ?? null, fn ($query, $date) => $query->whereDate('created_at', '<=', $date))
+        ->get();
+
+    return response()->json($links);
 });
 
 Route::post('/webhooks/samotpravil', [SamotpravilWebhookController::class, 'handleWebhook']);
