@@ -71,7 +71,7 @@
                             @foreach($link['routes'] as $route)
                                 <a @if(!($route['notLivewire'] ?? null)) wire:navigate
                                    @endif href="{{$route['link']}}"
-                                   class="block px-4 py-2 bg-white hover:bg-gray-100 hover:text-green-500 rounded shadow text-center">
+                                   class="block px-4 py-2 bg-white dark:bg-dark-500 dark:text-white hover:bg-gray-100 dark:hover:bg-dark-400 hover:text-green-500 rounded shadow text-center">
                                     {{$route['name']}}
                                 </a>
                             @endforeach
@@ -127,7 +127,7 @@
          x-transition:leave="transition ease-in duration-300"
          x-transition:leave-start="opacity-100"
          x-transition:leave-end="opacity-0"
-         class="flex-col gap-4 hidden header-1625:flex fixed h-[calc(100vh-58px)] header-1625:w-fit md:!w-full max-w-3xl top-[58px] bg-white left-0 p-8">
+         class="flex-col gap-4 hidden header-1625:flex fixed h-[calc(100vh-58px)] header-1625:w-fit md:!w-full max-w-3xl top-[58px] bg-white dark:bg-dark_bg dark:text-white left-0 p-8">
         <div class="flex w-ful gap-2 border-b border-gray-200 pb-2 justify-between">
             <a class="text-2xl font-medium"
                :class="$store.global.social ? 'text-blue-500' : 'text-dark-200 order-2'"
