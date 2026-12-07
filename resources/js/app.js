@@ -21,52 +21,24 @@ window.Swiper = Swiper;
 
 livewire_hot_reload();
 
-// Color theme preference: system by default, with an optional saved override.
-const themeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-
-function applyTheme(mode) {
-    const dark = mode === 'dark' || (mode === 'system' && themeMediaQuery.matches);
-    document.documentElement.classList.toggle('dark', dark);
-    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
-    document.documentElement.dataset.themeMode = mode;
+// Temporarily force the light theme regardless of saved or system preferences.
+function applyLightTheme() {
+    document.documentElement.classList.remove('dark');
+    document.documentElement.style.colorScheme = 'light';
+    document.documentElement.dataset.themeMode = 'light';
     document.querySelectorAll('[data-theme-choice]').forEach((choice) => {
-        const isSelected = choice.dataset.themeChoice === mode;
+        const isSelected = choice.dataset.themeChoice === 'light';
         choice.setAttribute('aria-pressed', String(isSelected));
         choice.querySelector('[data-theme-check]')?.classList.toggle('hidden', !isSelected);
     });
     document.querySelectorAll('[data-theme-icon]').forEach((icon) => {
-        icon.classList.toggle('hidden', icon.dataset.themeIcon !== (dark ? 'dark' : 'light'));
+        icon.classList.toggle('hidden', icon.dataset.themeIcon !== 'light');
     });
 }
 
-function readThemeMode() {
-    try {
-        const savedMode = localStorage.getItem('bookfirst-theme');
-        if (['system', 'light', 'dark'].includes(savedMode)) return savedMode;
-    } catch (error) {}
-
-    const currentMode = document.documentElement.dataset.themeMode;
-    return ['system', 'light', 'dark'].includes(currentMode) ? currentMode : 'system';
-}
-
-applyTheme(readThemeMode());
-document.addEventListener('click', (event) => {
-    const choice = event.target.closest('[data-theme-choice]');
-    if (!choice) return;
-
-    const mode = choice.dataset.themeChoice;
-    try {
-        localStorage.setItem('bookfirst-theme', mode);
-    } catch (error) {}
-    applyTheme(mode);
-});
-themeMediaQuery.addEventListener('change', () => {
-    if ((document.documentElement.dataset.themeMode || 'system') === 'system') {
-        applyTheme('system');
-    }
-});
-document.addEventListener('livewire:navigated', () => applyTheme(readThemeMode()));
-window.addEventListener('pageshow', () => applyTheme(readThemeMode()));
+applyLightTheme();
+document.addEventListener('livewire:navigated', applyLightTheme);
+window.addEventListener('pageshow', applyLightTheme);
 
 
 
