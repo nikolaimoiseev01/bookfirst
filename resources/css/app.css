@@ -2,6 +2,16 @@
 
 @config '../../tailwind.config.js';
 
+:root {
+    --theme-dark-bg: #171d1a;
+    --theme-dark-surface: #202823;
+    --theme-dark-raised: #29332d;
+    --theme-dark-hover: #313b35;
+    --theme-dark-border: #3b4740;
+    --theme-dark-text: #eef3ef;
+    --theme-dark-muted: #aebbb2;
+}
+
 @layer base {
     *,
     ::after,
@@ -70,13 +80,14 @@ body {
     @apply bg-white font-futura text-dark-400 dark:text-white dark:bg-dark_bg;
 }
 
-
 .content {
     @apply max-w-[1512px] mx-auto w-[90%];
 }
 
-.container {
-    @apply bg-white rounded-2xl shadow-[0_0_7px_1px_#00000012];
+@layer components {
+    .container {
+        @apply bg-white rounded-2xl shadow-[0_0_7px_1px_#00000012];
+    }
 }
 
 main {
@@ -124,6 +135,18 @@ input {
         [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-green-500
         [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:cursor-pointer;
     }
+}
+
+.dark input:not([type="checkbox"]):not([type="radio"]),
+.dark textarea,
+.dark select {
+    color: #f3f3ef;
+    color-scheme: dark;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+    color: #bdbdb7;
 }
 
 
@@ -220,6 +243,102 @@ input {
 }
 
 @layer utilities {
+    /* Fallbacks for older Blade surfaces that still use light-only utilities.
+       Explicit dark:* utilities have higher specificity and remain in control. */
+    :where(.dark) .bg-white {
+        background-color: var(--theme-dark-surface);
+    }
+
+    :where(.dark) .container {
+        background-color: var(--theme-dark-surface);
+    }
+
+    :where(.dark) [class~="bg-white/50"],
+    :where(.dark) [class~="bg-white/60"] {
+        background-color: color-mix(in srgb, var(--theme-dark-surface) 60%, transparent);
+    }
+
+    :where(.dark) [class~="bg-white/95"] {
+        background-color: color-mix(in srgb, var(--theme-dark-surface) 95%, transparent);
+    }
+
+    :where(.dark) .bg-gray-50,
+    :where(.dark) .bg-gray-100 {
+        background-color: var(--theme-dark-surface);
+    }
+
+    :where(.dark) .bg-gray-200 {
+        background-color: var(--theme-dark-raised);
+    }
+
+    :where(.dark) .bg-dark-50 { background-color: var(--theme-dark-surface); }
+    :where(.dark) .bg-dark-100 { background-color: var(--theme-dark-raised); }
+    :where(.dark) .bg-dark-200 { background-color: #66736b; }
+    :where(.dark) .bg-dark-300 { background-color: #46534b; }
+    :where(.dark) .border-dark-50,
+    :where(.dark) .border-dark-100,
+    :where(.dark) .border-dark-300,
+    :where(.dark) .border-dark-350 { border-color: var(--theme-dark-border); }
+
+    :where(.dark) .hover\:bg-gray-100:hover,
+    :where(.dark) .hover\:bg-gray-50:hover {
+        background-color: var(--theme-dark-hover);
+    }
+
+    :where(.dark) .hover\:bg-dark-50:hover,
+    :where(.dark) .hover\:bg-dark-100:hover {
+        background-color: var(--theme-dark-hover);
+    }
+
+    :where(.dark) .text-dark-400,
+    :where(.dark) .text-dark-500,
+    :where(.dark) .text-dark-600 {
+        color: var(--theme-dark-text);
+    }
+
+    :where(.dark) .text-gray-500,
+    :where(.dark) .text-gray-600,
+    :where(.dark) .text-gray-700 {
+        color: var(--theme-dark-muted);
+    }
+
+    /* Bring existing Tailwind dark utilities into the same green-charcoal palette. */
+    .dark [class~="dark:bg-gray-900"] { background-color: var(--theme-dark-surface); }
+    .dark [class~="dark:bg-gray-800"] { background-color: var(--theme-dark-raised); }
+    .dark [class~="dark:bg-gray-700"] { background-color: var(--theme-dark-hover); }
+    .dark [class~="dark:bg-gray-600"] { background-color: var(--theme-dark-border); }
+    .dark [class~="dark:bg-gray-800/50"] { background-color: color-mix(in srgb, var(--theme-dark-raised) 50%, transparent); }
+    .dark [class~="dark:bg-white/5"] { background-color: var(--theme-dark-surface); }
+    .dark [class~="dark:bg-dark_bg"] { background-color: var(--theme-dark-bg); }
+    .dark [class~="dark:bg-dark-500"] { background-color: var(--theme-dark-surface); }
+    .dark [class~="dark:bg-dark-500/95"] { background-color: color-mix(in srgb, var(--theme-dark-surface) 95%, transparent); }
+    .dark [class~="dark:bg-dark-400"] { background-color: var(--theme-dark-raised); }
+    .dark [class~="dark:hover:bg-gray-800"]:hover { background-color: var(--theme-dark-hover); }
+    .dark [class~="dark:active:bg-gray-700"]:active { background-color: var(--theme-dark-hover); }
+    .dark [class~="dark:hover:bg-dark-400"]:hover { background-color: var(--theme-dark-hover); }
+    .dark [class~="dark:hover:!bg-dark-500"]:hover { background-color: var(--theme-dark-raised) !important; }
+    .dark [class~="dark:border-gray-800"],
+    .dark [class~="dark:border-gray-700"] { border-color: var(--theme-dark-border); }
+    .dark [class~="dark:border-gray-600"],
+    .dark [class~="dark:border-gray-300"] { border-color: #4a574f; }
+    .dark [class~="dark:border-white/10"] { border-color: var(--theme-dark-border); }
+    .dark [class~="dark:ring-white/10"] { --tw-ring-color: var(--theme-dark-border); }
+    .dark [class~="dark:text-white"] { color: var(--theme-dark-text); }
+    .dark [class~="dark:text-gray-300"] { color: #d3ddd6; }
+    .dark [class~="dark:text-gray-400"] { color: var(--theme-dark-muted); }
+    .dark [class~="dark:text-gray-600"] { color: #87948b; }
+    .dark [class~="dark:hover:text-gray-200"]:hover { color: var(--theme-dark-text); }
+    .dark .text-dark-350 { color: var(--theme-dark-muted); }
+
+    .dark *::-webkit-scrollbar-track { background-color: #171d1a; }
+    .dark *::-webkit-scrollbar-thumb { background-color: var(--theme-dark-border); }
+
+    :where(.dark) input:not([type="checkbox"]):not([type="radio"]),
+    :where(.dark) textarea,
+    :where(.dark) select {
+        color-scheme: dark;
+    }
+
     .scrollbar-none::-webkit-scrollbar {
         display: none;
     }

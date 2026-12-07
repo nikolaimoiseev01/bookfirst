@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-c5wMjGLL.css",
+    "file": "assets/app-7fvyzLKt.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "names": [
@@ -14,7 +14,7 @@
     "isEntry": true
   },
   "resources/css/filament/admin/theme.css": {
-    "file": "assets/theme-DX4e9m7D.css",
+    "file": "assets/theme-CCM2avPa.css",
     "src": "resources/css/filament/admin/theme.css",
     "isEntry": true,
     "names": [
@@ -22,7 +22,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-D5EUpH_D.js",
+    "file": "assets/app-BcclBAjd.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
