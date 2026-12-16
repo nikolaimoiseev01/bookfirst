@@ -114,7 +114,7 @@ class ParticipationForm
                                             }),
                                         TextEntry::make('amount'),
                                         TextEntry::make('payment_method'),
-                                        TextEntry::make('yoo_id'),
+                                        TextEntry::make('yoo_id')->copyable(),
                                     ])->columns(5)
                                 ])
                         ])->collapsed()
