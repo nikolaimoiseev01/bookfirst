@@ -97,7 +97,6 @@ class ParticipationForm
                         ])->collapsed(),
                         Section::make('Транзакции в заявке')->schema([
                             RepeatableEntry::make('transactions')
-                                ->url('/fixed')
                                 ->label('')
                                 ->schema([
                                     Grid::make()->schema([
