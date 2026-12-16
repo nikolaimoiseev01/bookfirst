@@ -20,7 +20,7 @@
                 />
             </div>
             <div class="flex gap-4 mb-4">
-                <p>Ознакомлен и согласен с <x-ui.link-simple class="inline-flex">правилами продвижения</x-ui.link-simple></p>
+                <p>Ознакомлен и согласен с <x-ui.link-simple :isLivewire="false" href="/fixed/ext_promotion_rules.pdf" download class="inline-flex">правилами продвижения</x-ui.link-simple></p>
                 <x-ui.input.checkbox wire:model="rulesAgreed"/>
             </div>
             <div x-show="rulesAgreed"  x-cloak x-collapse.duration.400ms>
