@@ -98,7 +98,7 @@ class ExtPromotionCreatePage extends Component
 
         $text = "<b>Сайт для продвижения:</b> " . $this->site .
             "<br>Данные, с помощью которых можно войти в ваш аккаунт <b>на сайте {$this->site}</b>:<br>Логин: <b>{$this->login}</b>; Пароль:<b>{$this->password}</b>" .
-            "<br><a target='_blank' class='text-green-500' href='/fixed/ext_promotion_rules.pdf'>Почему это безопасно</a>" .
+            "<br><a target='_blank' class='text-green-500' href='/fixed/public_documents/ext_promotion_rules.pdf'>Почему это безопасно</a>" .
             "<br><b>Дней продвижения:</b> " . $this->days .
             "<br><br><b>Общая стоимость:</b> " . $this->prices['priceTotal'] . " руб.";
         return $text;
